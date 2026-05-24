@@ -106,7 +106,7 @@ const App = () => {
   };
 
   return (
-    <div ref={containerRef} className="relative w-full min-h-screen bg-[#000000] text-white overflow-hidden font-sans selection:bg-purple-500/30 sm:cursor-none">
+    <div ref={containerRef} className="relative w-full h-screen bg-[#000000] text-white overflow-hidden font-sans selection:bg-purple-500/30 sm:cursor-none flex flex-col">
       <div className="hidden sm:block">
         <CustomCursor />
         <MouseTrail />
@@ -147,7 +147,7 @@ const App = () => {
       </div>
 
       {/* Navbar */}
-      <nav className="relative z-50 w-full px-6 md:px-[120px] py-6 md:py-10 flex items-center justify-between">
+      <nav className="absolute top-0 left-0 w-full z-50 px-6 md:px-[120px] py-6 md:py-10 flex items-center justify-between">
         <div className="flex items-center">
           <img src="/logo.png" alt="Forged Logo" className="h-[50px] md:h-[100px] w-auto" style={{ filter: 'brightness(0) invert(1)' }} />
         </div>
@@ -187,7 +187,8 @@ const App = () => {
         )}
       </AnimatePresence>
 
-      <main className="relative z-10 flex flex-col items-center justify-center text-center mt-[20px] md:mt-[40px] px-6 select-none">
+      {/* Main Content Area - Center aligned in both axes */}
+      <main className="flex-grow flex flex-col items-center justify-center text-center px-6 select-none z-10">
         <div className="flex flex-col gap-1 md:gap-3">
           <div className="overflow-hidden">
             <h1 ref={addToRefs} className="font-serif italic text-[32px] sm:text-[44px] md:text-[58px] text-white tracking-tight">
