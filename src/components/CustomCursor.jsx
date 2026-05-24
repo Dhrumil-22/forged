@@ -44,9 +44,9 @@ const CustomCursor = () => {
 
   return (
     <div className={`fixed inset-0 pointer-events-none z-[9999] transition-opacity duration-300 ${isHidden ? 'opacity-0' : 'opacity-100'}`}>
-      {/* Outer Ring */}
+      {/* Outer Ring - Red */}
       <motion.div
-        className="absolute top-0 left-0 w-10 h-10 rounded-full border border-purple-500 pointer-events-none mix-blend-difference"
+        className="absolute top-0 left-0 w-10 h-10 rounded-full border border-red-600 pointer-events-none mix-blend-difference"
         style={{
           x: cursorXSpring,
           y: cursorYSpring,
@@ -55,9 +55,9 @@ const CustomCursor = () => {
           scale: isPointer ? 1.8 : 1,
         }}
       />
-      {/* Inner Dot */}
+      {/* Inner Dot - Red */}
       <motion.div
-        className="absolute top-0 left-0 w-1.5 h-1.5 bg-purple-500 rounded-full pointer-events-none"
+        className="absolute top-0 left-0 w-1.5 h-1.5 bg-red-600 rounded-full pointer-events-none"
         style={{
           x: cursorX,
           y: cursorY,
@@ -66,9 +66,9 @@ const CustomCursor = () => {
           scale: isPointer ? 0.5 : 1,
         }}
       />
-      {/* Glow Effect */}
+      {/* Glow Effect - Red */}
       <motion.div
-        className="absolute top-0 left-0 w-24 h-24 bg-purple-600/10 rounded-full blur-2xl pointer-events-none"
+        className="absolute top-0 left-0 w-24 h-24 bg-red-600/10 rounded-full blur-2xl pointer-events-none"
         style={{
           x: cursorXSpring,
           y: cursorYSpring,

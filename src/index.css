@@ -44,3 +44,7 @@ body {
 .animate-float {
   animation: float 15s infinite ease-in-out;
 }
+
+::selection {
+  background-color: rgba(220, 38, 38, 0.3);
+}

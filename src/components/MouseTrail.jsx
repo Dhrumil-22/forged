@@ -29,7 +29,7 @@ const MouseTrail = () => {
             animate={{ opacity: 0, scale: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="absolute rounded-full bg-purple-500/30 blur-[2px]"
+            className="absolute rounded-full bg-red-600/30 blur-[2px]"
             style={{
               left: point.x,
               top: point.y,
@@ -37,7 +37,7 @@ const MouseTrail = () => {
               height: 10 - i * 0.5,
               translateX: '-50%',
               translateY: '-50%',
-              boxShadow: '0 0 15px rgba(123, 57, 252, 0.4)',
+              boxShadow: '0 0 15px rgba(220, 38, 38, 0.4)',
             }}
           />
         ))}
