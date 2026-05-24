@@ -6,16 +6,14 @@ const App = () => {
   const containerRef = useRef(null);
   const textRefs = useRef([]);
   const spiralRef = useRef(null);
+  const orbsRef = useRef([]);
 
   useLayoutEffect(() => {
     let ctx = gsap.context(() => {
       // Hero Text Reveals
       textRefs.current.forEach((el, index) => {
         if (!el) return;
-        
-        // Initial setup for the glitch/reveal
         gsap.set(el, { y: 100, opacity: 0, skewY: 7 });
-
         gsap.to(el, {
           y: 0,
           opacity: 1,
@@ -26,28 +24,35 @@ const App = () => {
         });
       });
 
-      // Continuous rotation for the spiral
+      // Continuous rotation and pulse for the spiral
       gsap.to(spiralRef.current, {
         rotate: 360,
-        duration: 50,
+        duration: 60,
         repeat: -1,
         ease: "none"
       });
 
-      // Subtle hover effect for the IMPOSSIBLE text
-      const impossibleText = textRefs.current[3];
-      if (impossibleText) {
-        el_hover(impossibleText);
-      }
+      gsap.to(spiralRef.current, {
+        scale: 1.05,
+        duration: 4,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
 
-      function el_hover(el) {
-        el.addEventListener("mouseenter", () => {
-          gsap.to(el, { scale: 1.05, duration: 0.3, ease: "power2.out" });
+      // Animate background orbs
+      orbsRef.current.forEach((orb, i) => {
+        if (!orb) return;
+        gsap.to(orb, {
+          x: "random(-100, 100)",
+          y: "random(-100, 100)",
+          duration: "random(10, 20)",
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut"
         });
-        el.addEventListener("mouseleave", () => {
-          gsap.to(el, { scale: 1, duration: 0.3, ease: "power2.out" });
-        });
-      }
+      });
+
     }, containerRef);
 
     return () => ctx.revert();
@@ -59,11 +64,22 @@ const App = () => {
     }
   };
 
+  const addToOrbs = (el) => {
+    if (el && !orbsRef.current.includes(el)) {
+      orbsRef.current.push(el);
+    }
+  };
+
   return (
     <div ref={containerRef} className="relative w-full min-h-screen bg-[#000000] text-white overflow-hidden font-sans selection:bg-purple-500/30 cursor-none">
       <CustomCursor />
       
-      {/* Background elements */}
+      {/* Dynamic Glowing Background Blobs */}
+      <div ref={addToOrbs} className="glow-orb w-[600px] h-[600px] bg-purple-600 top-[-100px] left-[-100px]" />
+      <div ref={addToOrbs} className="glow-orb w-[500px] h-[500px] bg-blue-900 bottom-[-50px] right-[10%] opacity-[0.1]" />
+      <div ref={addToOrbs} className="glow-orb w-[400px] h-[400px] bg-magenta-900 top-[20%] right-[-50px] opacity-[0.08]" />
+
+      {/* Top Right Hexagonal Mesh Pattern */}
       <div className="absolute top-0 right-0 z-0 opacity-10 pointer-events-none translate-x-[15%] translate-y-[-15%]">
         <svg width="600" height="600" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
           {[...Array(12)].map((_, i) => (
@@ -72,10 +88,11 @@ const App = () => {
         </svg>
       </div>
 
-      <div ref={spiralRef} className="absolute right-[-150px] top-[100px] z-0 pointer-events-none">
+      {/* Purple Spiral Graphic with Enhanced Glow */}
+      <div ref={spiralRef} className="absolute right-[-150px] top-[100px] z-0 pointer-events-none filter drop-shadow-[0_0_30px_rgba(123,57,252,0.3)]">
         <svg width="800" height="800" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="purpleGradGsap" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id="glowSpiral" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#7b39fc" />
               <stop offset="100%" stopColor="#ff00ff" />
             </linearGradient>
@@ -83,7 +100,7 @@ const App = () => {
           {[...Array(3)].map((_, j) => (
             <g key={j} transform={`rotate(${j * 120} 400 400)`}>
               {[...Array(25)].map((_, i) => (
-                <ellipse key={i} cx="400" cy="400" rx={120 + i*7} ry={60 + i*3.5} stroke="url(#purpleGradGsap)" strokeWidth="0.6" opacity={0.12} transform={`rotate(${i * 12} 400 400)`} />
+                <ellipse key={i} cx="400" cy="400" rx={120 + i*7} ry={60 + i*3.5} stroke="url(#glowSpiral)" strokeWidth="0.8" opacity={0.15 + i*0.005} transform={`rotate(${i * 12} 400 400)`} />
               ))}
             </g>
           ))}
@@ -94,7 +111,7 @@ const App = () => {
         <div className="flex items-center">
           <img src="/logo.png" alt="Forged Logo" className="h-[85px] md:h-[100px] w-auto" style={{ filter: 'brightness(0) invert(1)' }} />
         </div>
-        <div className="hidden md:flex items-center gap-10 text-[20px] font-light tracking-wide text-white/95">
+        <div className="hidden md:flex items-center gap-10 text-[22px] font-light tracking-wide text-white/95">
           {["About", "AI", "Services", "Projects", "Contact"].map((link) => (
             <a key={link} href="#" className="hover:text-purple-400 transition-colors duration-300 relative group">
               {link}
@@ -105,7 +122,7 @@ const App = () => {
       </nav>
 
       <main className="relative z-10 flex flex-col items-center justify-center text-center mt-[40px] px-4 select-none">
-        <div className="flex flex-col gap-1 md:gap-3 overflow-hidden">
+        <div className="flex flex-col gap-1 md:gap-3">
           <div className="overflow-hidden">
             <h1 ref={addToRefs} className="font-serif italic text-[44px] md:text-[58px] text-white tracking-tight">
               We Forge
@@ -113,36 +130,41 @@ const App = () => {
           </div>
           
           <div className="overflow-hidden">
-            <h2 ref={addToRefs} className="font-techno text-[54px] md:text-[92px] leading-none tracking-[-0.05em] font-black uppercase">
+            <h2 ref={addToRefs} className="font-techno text-[64px] md:text-[105px] font-black tracking-[-0.05em] leading-[0.9] uppercase">
               SYSTEM THAT
             </h2>
           </div>
 
           <div className="overflow-hidden py-2">
-            <h3 ref={addToRefs} className="font-serif text-[54px] md:text-[92px] leading-none tracking-tight italic font-medium" style={{ WebkitTextStroke: '1.5px white', color: 'transparent' }}>
+            <h3 ref={addToRefs} className="font-serif text-[64px] md:text-[105px] font-medium italic tracking-tight leading-[0.9]" style={{ WebkitTextStroke: '1.5px white', color: 'transparent' }}>
               ACHIEVE THE
             </h3>
           </div>
           
           <div className="overflow-hidden pt-2">
-            <h4 ref={addToRefs} className="font-inter text-[64px] md:text-[110px] leading-none tracking-[-0.05em] font-black italic text-[#7b39fc]">
+            <h4 ref={addToRefs} className="font-inter text-[74px] md:text-[125px] font-black italic tracking-[-0.03em] leading-[1] text-[#7b39fc]">
               IMPOSSIBLE.
             </h4>
           </div>
         </div>
       </main>
 
+      {/* Interactive Bottom Buttons */}
       <div className="fixed bottom-10 right-10 z-20 flex flex-col items-end gap-6">
         <div className="flex items-center group cursor-pointer">
             <div className="w-[36px] h-[36px] rounded-full border border-white/20 flex items-center justify-center text-[12px] font-bold mr-3 group-hover:border-white transition-all bg-black/40 backdrop-blur-sm">X</div>
-            <button className="bg-gradient-to-r from-[#7b39fc] to-[#ff00ff] px-6 py-2.5 rounded-full text-[11px] font-black uppercase tracking-[0.2em] shadow-xl hover:scale-105 transition-transform active:scale-95">
+            <button className="bg-gradient-to-r from-[#7b39fc] to-[#ff00ff] px-6 py-2.5 rounded-full text-[11px] font-black uppercase tracking-[0.2em] shadow-[0_0_20px_rgba(123,57,252,0.4)] hover:scale-105 transition-transform active:scale-95">
                 Check our creative service
             </button>
         </div>
-        <button className="group relative border-[2px] border-white px-10 py-3.5 rounded-full text-[18px] font-black uppercase tracking-[0.2em] overflow-hidden transition-all hover:text-black shadow-lg">
+        <button className="group relative border-[2px] border-white px-10 py-3.5 rounded-full text-[20px] font-black uppercase tracking-[0.2em] overflow-hidden transition-all hover:text-black shadow-lg">
             <span className="relative z-10">Let's Talk</span>
             <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
         </button>
+      </div>
+
+      <div className="fixed bottom-10 left-10 z-20 opacity-20 text-[10px] tracking-[0.5em] uppercase vertical-text hidden md:block" style={{ writingMode: 'vertical-rl' }}>
+        Aesthetic Intelligence • 2026
       </div>
     </div>
   );
