@@ -10,6 +10,7 @@
 :root {
   background-color: #000000;
   color: white;
+  transition: background-color 0.5s ease;
 }
 
 body {
@@ -17,10 +18,11 @@ body {
   padding: 0;
   overflow-x: hidden;
   background-color: #000000;
+  transition: background-color 0.5s ease, color 0.5s ease;
 }
 
 .text-outline {
-  -webkit-text-stroke: 1.5px white;
+  -webkit-text-stroke: 1.5px currentColor;
   color: transparent;
 }
 
@@ -32,6 +34,7 @@ body {
   z-index: 0;
   opacity: 0.15;
   pointer-events: none;
+  transition: opacity 0.5s ease;
 }
 
 @keyframes float {
