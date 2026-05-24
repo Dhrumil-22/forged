@@ -1,5 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import CustomCursor from './components/CustomCursor';
+import KineticTypography from './components/KineticTypography';
 
 const App = () => {
   // Animation Variants
@@ -8,35 +10,18 @@ const App = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.3,
+        staggerChildren: 0.1,
+        delayChildren: 0.2,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { y: 30, opacity: 0 },
+    hidden: { y: 20, opacity: 0 },
     visible: {
       y: 0,
       opacity: 1,
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-    },
-  };
-
-  const logoBackgroundVariants = {
-    hidden: { x: -100, opacity: 0 },
-    visible: {
-      x: 0,
-      opacity: 0.4,
-      transition: { duration: 1.5, ease: "easeOut" },
-    },
-    animate: {
-      y: [0, -20, 0],
-      transition: {
-        duration: 10,
-        repeat: Infinity,
-        ease: "easeInOut",
-      },
+      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
     },
   };
 
@@ -52,13 +37,14 @@ const App = () => {
   };
 
   return (
-    <div className="relative w-full min-h-screen bg-[#000000] text-white overflow-hidden font-sans selection:bg-purple-500/30">
+    <div className="relative w-full min-h-screen bg-[#000000] text-white overflow-hidden font-sans selection:bg-purple-500/30 cursor-none">
+      <CustomCursor />
       
       {/* Top Right Hexagonal Mesh Pattern */}
       <motion.div 
         className="absolute top-0 right-0 z-0 opacity-20 pointer-events-none translate-x-[15%] translate-y-[-15%]"
         initial={{ opacity: 0, scale: 1.1 }}
-        animate={{ opacity: 0.2, scale: 1 }}
+        animate={{ opacity: 0.15, scale: 1 }}
         transition={{ duration: 2, delay: 0.5 }}
       >
         <svg width="600" height="600" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -109,33 +95,38 @@ const App = () => {
 
       {/* Navbar */}
       <motion.nav 
-        className="relative z-10 w-full px-8 md:px-[120px] py-12 flex items-center justify-between"
-        initial={{ y: -50, opacity: 0 }}
+        className="relative z-10 w-full px-8 md:px-[120px] py-10 flex items-center justify-between"
+        initial={{ y: -30, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       >
-        {/* Logo - Larger */}
-        <div className="flex items-center">
+        {/* Logo - Large & High Fidelity */}
+        <motion.div 
+          className="flex items-center"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+        >
           <img 
             src="/logo.png" 
             alt="Forged Logo" 
-            className="h-[75px] w-auto" 
+            className="h-[85px] md:h-[100px] w-auto transition-all" 
             style={{ filter: 'brightness(0) invert(1)' }} 
           />
-        </div>
+        </motion.div>
 
         {/* Links - Clean (No lines) */}
-        <div className="hidden md:flex items-center gap-10 text-[22px] font-light tracking-wide text-white/95">
+        <div className="hidden md:flex items-center gap-10 text-[20px] font-light tracking-wide text-white/95">
           {["About", "AI", "Services", "Projects", "Contact"].map((link, i) => (
             <motion.a 
               key={link} 
               href="#" 
-              className="hover:text-purple-400 transition-colors duration-300"
+              className="hover:text-purple-400 transition-colors duration-300 relative group"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.8 + i*0.1 }}
+              transition={{ delay: 0.5 + i*0.1 }}
             >
               {link}
+              <span className="absolute bottom-[-4px] left-0 w-0 h-[1px] bg-purple-500 transition-all group-hover:w-full"></span>
             </motion.a>
           ))}
         </div>
@@ -143,34 +134,34 @@ const App = () => {
 
       {/* Hero Content */}
       <motion.main 
-        className="relative z-10 flex flex-col items-center justify-center text-center mt-[20px] px-4 select-none"
+        className="relative z-10 flex flex-col items-center justify-center text-center mt-[40px] px-4 select-none"
         initial="hidden"
         animate="visible"
         variants={containerVariants}
       >
-        <div className="flex flex-col gap-0">
+        <div className="flex flex-col gap-2 md:gap-4">
           <motion.h1 
-            className="font-serif italic text-[48px] md:text-[64px] text-white tracking-tight mb-2"
+            className="font-serif italic text-[44px] md:text-[58px] text-white tracking-tight"
             variants={itemVariants}
           >
             We Forge
           </motion.h1>
-          <motion.h2 
-            className="font-techno text-[60px] md:text-[110px] leading-none tracking-[-0.08em] font-black uppercase mb-4"
-            variants={itemVariants}
-          >
-            SYSTEM THAT
-          </motion.h2>
+          
+          {/* Kinetic Typography Component */}
+          <motion.div variants={itemVariants}>
+            <KineticTypography />
+          </motion.div>
+
           <motion.h3 
-            className="font-serif text-[60px] md:text-[110px] leading-none tracking-tight italic font-medium py-1"
+            className="font-serif text-[54px] md:text-[92px] leading-none tracking-tight italic font-medium py-1"
             style={{ WebkitTextStroke: '1.5px white', color: 'transparent' }}
             variants={itemVariants}
           >
             ACHIEVE THE
           </motion.h3>
-          {/* Static Purple text, no animation */}
+          
           <motion.h4 
-            className="font-inter text-[70px] md:text-[130px] leading-none tracking-[-0.05em] font-black italic pt-6 text-[#7b39fc]"
+            className="font-inter text-[64px] md:text-[110px] leading-none tracking-[-0.05em] font-black italic pt-4 text-[#7b39fc]"
             variants={itemVariants}
           >
             IMPOSSIBLE.
@@ -178,27 +169,27 @@ const App = () => {
         </div>
       </motion.main>
 
-      {/* Bottom Right UI Elements - Smaller Buttons */}
-      <div className="fixed bottom-12 right-12 z-20 flex flex-col items-end gap-6">
+      {/* Bottom Right UI Elements - Smaller & Elegant */}
+      <div className="fixed bottom-10 right-10 z-20 flex flex-col items-end gap-6">
         <motion.div 
           className="flex items-center group cursor-pointer"
-          initial={{ x: 50, opacity: 0 }}
+          initial={{ x: 30, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
-          transition={{ delay: 1.5, duration: 1 }}
+          transition={{ delay: 1.2, duration: 0.8 }}
         >
-            <div className="w-[40px] h-[40px] rounded-full border border-white/20 flex items-center justify-center text-[14px] font-bold mr-3 group-hover:border-white transition-all">X</div>
-            <button className="bg-gradient-to-r from-[#7b39fc] to-[#ff00ff] px-6 py-3 rounded-full text-[12px] font-black uppercase tracking-[0.2em] shadow-xl hover:scale-105 transition-transform">
+            <div className="w-[36px] h-[36px] rounded-full border border-white/20 flex items-center justify-center text-[12px] font-bold mr-3 group-hover:border-white transition-all bg-black/40 backdrop-blur-sm">X</div>
+            <button className="bg-gradient-to-r from-[#7b39fc] to-[#ff00ff] px-6 py-2.5 rounded-full text-[11px] font-black uppercase tracking-[0.2em] shadow-xl hover:scale-105 transition-transform active:scale-95">
                 Check our creative service
             </button>
         </motion.div>
         
         <motion.button 
-          className="group relative border-[2px] border-white px-12 py-4 rounded-full text-[20px] font-black uppercase tracking-[0.2em] overflow-hidden transition-all hover:text-black shadow-lg"
-          initial={{ y: 50, opacity: 0 }}
+          className="group relative border-[2px] border-white px-10 py-3.5 rounded-full text-[18px] font-black uppercase tracking-[0.2em] overflow-hidden transition-all hover:text-black shadow-lg"
+          initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 1.7, duration: 1 }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          transition={{ delay: 1.4, duration: 0.8 }}
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
         >
             <span className="relative z-10">Let's Talk</span>
             <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
