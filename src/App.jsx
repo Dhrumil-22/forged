@@ -54,41 +54,6 @@ const App = () => {
   return (
     <div className="relative w-full min-h-screen bg-[#000000] text-white overflow-hidden font-sans selection:bg-purple-500/30">
       
-      {/* Background Logo Images (Left Side) - Extra Large & More Visible */}
-      <motion.div 
-        className="absolute left-[-50px] top-[100px] z-0 pointer-events-none select-none"
-        initial="hidden"
-        animate="visible"
-        variants={logoBackgroundVariants}
-      >
-        <motion.div 
-          className="relative flex flex-col gap-[100px]"
-          animate="animate"
-          variants={logoBackgroundVariants}
-        >
-          {/* Top Extra Large Background Logo */}
-          <div className="relative transform scale-[2.2] origin-left">
-            <img 
-              src="/logo.png" 
-              alt="" 
-              className="w-[450px] h-auto" 
-              style={{ filter: 'invert(1) brightness(0.6) drop-shadow(0 0 30px rgba(123, 57, 252, 0.2))' }}
-            />
-            <div className="absolute inset-0 border-l-[10px] border-purple-500/20 rounded-l-[40px] blur-[5px]"></div>
-          </div>
-          
-          {/* Bottom Extra Large Background Logo */}
-          <div className="relative transform scale-[2.5] origin-left ml-[-120px] opacity-70">
-            <img 
-              src="/logo.png" 
-              alt="" 
-              className="w-[500px] h-auto" 
-              style={{ filter: 'invert(1) brightness(0.4)' }}
-            />
-          </div>
-        </motion.div>
-      </motion.div>
-
       {/* Top Right Hexagonal Mesh Pattern */}
       <motion.div 
         className="absolute top-0 right-0 z-0 opacity-20 pointer-events-none translate-x-[15%] translate-y-[-15%]"
