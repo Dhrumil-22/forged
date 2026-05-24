@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import CustomCursor from './components/CustomCursor';
+import MouseTrail from './components/MouseTrail';
 
 const App = () => {
   const containerRef = useRef(null);
@@ -50,7 +51,7 @@ const App = () => {
         // Move orbs towards/away from mouse
         orbsRef.current.forEach((orb, i) => {
           if (!orb) return;
-          const factor = (i + 1) * 30;
+          const factor = (i + 1) * 60; // Increased factor for more visible movement
           gsap.to(orb, {
             x: xPos * factor,
             y: yPos * factor,
@@ -62,32 +63,22 @@ const App = () => {
         // Parallax effect for hexagonal pattern
         if (hexagonRef.current) {
           gsap.to(hexagonRef.current, {
-            x: xPos * 40,
-            y: yPos * 40,
+            x: xPos * 50,
+            y: yPos * 50,
             duration: 1.5,
             ease: "power1.out"
-          });
-        }
-
-        // Slight parallax for spiral
-        if (spiralRef.current) {
-          gsap.to(spiralRef.current, {
-            x: xPos * -20,
-            y: yPos * -20,
-            duration: 2,
-            ease: "power2.out"
           });
         }
       };
 
       window.addEventListener('mousemove', handleMouseMove);
 
-      // Random ambient floating (base movement)
+      // Random ambient floating
       orbsRef.current.forEach((orb, i) => {
         if (!orb) return;
         gsap.to(orb, {
-          x: "+=random(-50, 50)",
-          y: "+=random(-50, 50)",
+          x: "+=random(-80, 80)",
+          y: "+=random(-80, 80)",
           duration: "random(10, 15)",
           repeat: -1,
           yoyo: true,
@@ -116,16 +107,22 @@ const App = () => {
   return (
     <div ref={containerRef} className="relative w-full min-h-screen bg-[#000000] text-white overflow-hidden font-sans selection:bg-purple-500/30 cursor-none">
       <CustomCursor />
+      <MouseTrail />
       
-      {/* Background Glowing Blobs - Now Mouse Reactive */}
+      {/* Background Glowing Blobs - ENHANCED VISIBILITY */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <div ref={addToOrbs} className="glow-orb w-[700px] h-[700px] bg-purple-600/20 top-[-200px] left-[-100px]" />
-        <div ref={addToOrbs} className="glow-orb w-[600px] h-[600px] bg-blue-900/20 bottom-[-100px] right-[15%]" />
-        <div ref={addToOrbs} className="glow-orb w-[500px] h-[500px] bg-magenta-900/10 top-[20%] right-[-100px]" />
+        {/* Large Purple Glow (Main) */}
+        <div ref={addToOrbs} className="glow-orb w-[900px] h-[900px] bg-purple-600 top-[-200px] left-[-200px] opacity-[0.25]" />
+        
+        {/* Blue/Cyber Glow */}
+        <div ref={addToOrbs} className="glow-orb w-[700px] h-[700px] bg-blue-700 bottom-[-100px] right-[10%] opacity-[0.15]" />
+        
+        {/* Secondary Purple Glow */}
+        <div ref={addToOrbs} className="glow-orb w-[600px] h-[600px] bg-purple-900 top-[30%] right-[-150px] opacity-[0.18]" />
       </div>
 
-      {/* Top Right Hexagonal Mesh Pattern - With Parallax */}
-      <div ref={hexagonRef} className="absolute top-0 right-0 z-0 opacity-10 pointer-events-none translate-x-[15%] translate-y-[-15%]">
+      {/* Top Right Hexagonal Mesh Pattern */}
+      <div ref={hexagonRef} className="absolute top-0 right-0 z-0 opacity-15 pointer-events-none translate-x-[15%] translate-y-[-15%]">
         <svg width="600" height="600" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
           {[...Array(12)].map((_, i) => (
             <path key={i} d={`M${300 + i*25} 0 L600 ${300 - i*25} L600 ${300 + i*25} L${300 + i*25} 600 L0 ${300 + i*25} L0 ${300 - i*25} Z`} stroke="white" strokeWidth="1.2" opacity={0.05 + i*0.03} />
@@ -133,11 +130,11 @@ const App = () => {
         </svg>
       </div>
 
-      {/* Purple Spiral Graphic - With Slight Parallax */}
-      <div ref={spiralRef} className="absolute right-[-150px] top-[100px] z-0 pointer-events-none filter drop-shadow-[0_0_40px_rgba(123,57,252,0.4)]">
+      {/* Purple Spiral Graphic */}
+      <div ref={spiralRef} className="absolute right-[-150px] top-[100px] z-0 pointer-events-none filter drop-shadow-[0_0_50px_rgba(123,57,252,0.5)]">
         <svg width="800" height="800" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="mouseSpiral" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id="enhancedSpiral" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#7b39fc" />
               <stop offset="100%" stopColor="#ff00ff" />
             </linearGradient>
@@ -145,7 +142,7 @@ const App = () => {
           {[...Array(3)].map((_, j) => (
             <g key={j} transform={`rotate(${j * 120} 400 400)`}>
               {[...Array(25)].map((_, i) => (
-                <ellipse key={i} cx="400" cy="400" rx={120 + i*7} ry={60 + i*3.5} stroke="url(#mouseSpiral)" strokeWidth="0.8" opacity={0.15 + i*0.005} transform={`rotate(${i * 12} 400 400)`} />
+                <ellipse key={i} cx="400" cy="400" rx={120 + i*7} ry={60 + i*3.5} stroke="url(#enhancedSpiral)" strokeWidth="0.8" opacity={0.15 + i*0.005} transform={`rotate(${i * 12} 400 400)`} />
               ))}
             </g>
           ))}
@@ -194,15 +191,15 @@ const App = () => {
         </div>
       </main>
 
-      {/* Bottom Interactive UI */}
+      {/* Interactive Bottom UI */}
       <div className="fixed bottom-10 right-10 z-20 flex flex-col items-end gap-6">
         <div className="flex items-center group cursor-pointer">
             <div className="w-[36px] h-[36px] rounded-full border border-white/20 flex items-center justify-center text-[12px] font-bold mr-3 group-hover:border-white transition-all bg-black/40 backdrop-blur-sm">X</div>
-            <button className="bg-gradient-to-r from-[#7b39fc] to-[#ff00ff] px-6 py-2.5 rounded-full text-[11px] font-black uppercase tracking-[0.2em] shadow-[0_0_30px_rgba(123,57,252,0.4)] hover:scale-105 transition-transform active:scale-95">
+            <button className="bg-gradient-to-r from-[#7b39fc] to-[#ff00ff] px-6 py-2.5 rounded-full text-[11px] font-black uppercase tracking-[0.2em] shadow-[0_0_30px_rgba(123,57,252,0.5)] hover:scale-105 transition-transform active:scale-95">
                 Check our creative service
             </button>
         </div>
-        <button className="group relative border-[2px] border-white px-10 py-3.5 rounded-full text-[20px] font-black uppercase tracking-[0.2em] overflow-hidden transition-all hover:text-black shadow-lg">
+        <button className="group relative border-[2px] border-white px-10 py-3.5 rounded-full text-[18px] font-black uppercase tracking-[0.2em] overflow-hidden transition-all hover:text-black shadow-lg">
             <span className="relative z-10">Let's Talk</span>
             <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
         </button>
