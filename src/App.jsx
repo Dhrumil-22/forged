@@ -163,9 +163,6 @@ const App = () => {
         </button>
       </div>
 
-      <div className="fixed bottom-10 left-10 z-20 opacity-20 text-[10px] tracking-[0.5em] uppercase vertical-text hidden md:block" style={{ writingMode: 'vertical-rl' }}>
-        Aesthetic Intelligence • 2026
-      </div>
     </div>
   );
 };
