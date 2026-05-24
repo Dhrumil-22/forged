@@ -27,13 +27,13 @@ const App = () => {
     hidden: { x: -100, opacity: 0 },
     visible: {
       x: 0,
-      opacity: 0.25,
+      opacity: 0.4,
       transition: { duration: 1.5, ease: "easeOut" },
     },
     animate: {
-      y: [0, -15, 0],
+      y: [0, -20, 0],
       transition: {
-        duration: 8,
+        duration: 10,
         repeat: Infinity,
         ease: "easeInOut",
       },
@@ -44,7 +44,7 @@ const App = () => {
     animate: {
       rotate: 360,
       transition: {
-        duration: 40,
+        duration: 50,
         repeat: Infinity,
         ease: "linear",
       },
@@ -54,42 +54,42 @@ const App = () => {
   return (
     <div className="relative w-full min-h-screen bg-[#000000] text-white overflow-hidden font-sans selection:bg-purple-500/30">
       
-      {/* Background Logo Images (Left Side) - Animated Floating Effect */}
+      {/* Background Logo Images (Left Side) - Extra Large & More Visible */}
       <motion.div 
-        className="absolute left-[-100px] top-[150px] z-0 pointer-events-none select-none"
+        className="absolute left-[-50px] top-[100px] z-0 pointer-events-none select-none"
         initial="hidden"
         animate="visible"
         variants={logoBackgroundVariants}
       >
         <motion.div 
-          className="relative flex flex-col gap-[150px]"
+          className="relative flex flex-col gap-[100px]"
           animate="animate"
           variants={logoBackgroundVariants}
         >
-          {/* Top Large Background Logo */}
-          <div className="relative transform scale-[1.6] origin-left">
+          {/* Top Extra Large Background Logo */}
+          <div className="relative transform scale-[2.2] origin-left">
             <img 
               src="/logo.png" 
               alt="" 
-              className="w-[420px] h-auto" 
-              style={{ filter: 'invert(1) brightness(0.4) drop-shadow(0 0 20px rgba(123, 57, 252, 0.1))' }}
+              className="w-[450px] h-auto" 
+              style={{ filter: 'invert(1) brightness(0.6) drop-shadow(0 0 30px rgba(123, 57, 252, 0.2))' }}
             />
-            <div className="absolute inset-0 border-l-[8px] border-purple-500/10 rounded-l-[40px] blur-[4px]"></div>
+            <div className="absolute inset-0 border-l-[10px] border-purple-500/20 rounded-l-[40px] blur-[5px]"></div>
           </div>
           
-          {/* Bottom Large Background Logo */}
-          <div className="relative transform scale-[2] origin-left ml-[-100px] opacity-60">
+          {/* Bottom Extra Large Background Logo */}
+          <div className="relative transform scale-[2.5] origin-left ml-[-120px] opacity-70">
             <img 
               src="/logo.png" 
               alt="" 
-              className="w-[480px] h-auto" 
-              style={{ filter: 'invert(1) brightness(0.2)' }}
+              className="w-[500px] h-auto" 
+              style={{ filter: 'invert(1) brightness(0.4)' }}
             />
           </div>
         </motion.div>
       </motion.div>
 
-      {/* Top Right Hexagonal Mesh Pattern - Fading In */}
+      {/* Top Right Hexagonal Mesh Pattern */}
       <motion.div 
         className="absolute top-0 right-0 z-0 opacity-20 pointer-events-none translate-x-[15%] translate-y-[-15%]"
         initial={{ opacity: 0, scale: 1.1 }}
@@ -109,7 +109,7 @@ const App = () => {
         </svg>
       </motion.div>
 
-      {/* Purple Spiral Graphic on the Right - Constant Rotation */}
+      {/* Purple Spiral Graphic on the Right */}
       <motion.div 
         className="absolute right-[-150px] top-[100px] z-0 pointer-events-none"
         animate="animate"
@@ -149,17 +149,17 @@ const App = () => {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
       >
-        {/* Logo */}
+        {/* Logo - Larger */}
         <div className="flex items-center">
           <img 
             src="/logo.png" 
             alt="Forged Logo" 
-            className="h-[55px] w-auto" 
+            className="h-[75px] w-auto" 
             style={{ filter: 'brightness(0) invert(1)' }} 
           />
         </div>
 
-        {/* Links */}
+        {/* Links - Clean (No lines) */}
         <div className="hidden md:flex items-center gap-10 text-[22px] font-light tracking-wide text-white/95">
           {["About", "AI", "Services", "Projects", "Contact"].map((link, i) => (
             <motion.a 
@@ -203,35 +203,32 @@ const App = () => {
           >
             ACHIEVE THE
           </motion.h3>
+          {/* Static Purple text, no animation */}
           <motion.h4 
-            className="font-inter text-[70px] md:text-[130px] leading-none tracking-[-0.05em] font-black bg-gradient-to-r from-[#7b39fc] via-[#d439fc] to-[#ff00ff] bg-clip-text text-transparent italic pt-6"
+            className="font-inter text-[70px] md:text-[130px] leading-none tracking-[-0.05em] font-black italic pt-6 text-[#7b39fc]"
             variants={itemVariants}
-            animate={{
-              scale: [1, 1.02, 1],
-              transition: { duration: 4, repeat: Infinity, ease: "easeInOut" }
-            }}
           >
             IMPOSSIBLE.
           </motion.h4>
         </div>
       </motion.main>
 
-      {/* Bottom Right UI Elements */}
-      <div className="fixed bottom-12 right-12 z-20 flex flex-col items-end gap-10">
+      {/* Bottom Right UI Elements - Smaller Buttons */}
+      <div className="fixed bottom-12 right-12 z-20 flex flex-col items-end gap-6">
         <motion.div 
           className="flex items-center group cursor-pointer"
           initial={{ x: 50, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ delay: 1.5, duration: 1 }}
         >
-            <div className="w-[50px] h-[50px] rounded-full border-2 border-white/20 flex items-center justify-center text-[16px] font-bold mr-4 group-hover:border-white transition-all">X</div>
-            <button className="bg-gradient-to-r from-[#7b39fc] to-[#ff00ff] px-10 py-5 rounded-full text-[14px] font-black uppercase tracking-[0.2em] shadow-2xl hover:scale-105 transition-transform">
+            <div className="w-[40px] h-[40px] rounded-full border border-white/20 flex items-center justify-center text-[14px] font-bold mr-3 group-hover:border-white transition-all">X</div>
+            <button className="bg-gradient-to-r from-[#7b39fc] to-[#ff00ff] px-6 py-3 rounded-full text-[12px] font-black uppercase tracking-[0.2em] shadow-xl hover:scale-105 transition-transform">
                 Check our creative service
             </button>
         </motion.div>
         
         <motion.button 
-          className="group relative border-[3px] border-white px-20 py-6 rounded-full text-[28px] font-black uppercase tracking-[0.3em] overflow-hidden transition-all hover:text-black shadow-lg"
+          className="group relative border-[2px] border-white px-12 py-4 rounded-full text-[20px] font-black uppercase tracking-[0.2em] overflow-hidden transition-all hover:text-black shadow-lg"
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 1.7, duration: 1 }}
