@@ -5,12 +5,12 @@ import { Menu, X, Sun, Moon } from 'lucide-react';
 import CustomCursor from './components/CustomCursor';
 import MouseTrail from './components/MouseTrail';
 import Shuffle from './components/Shuffle';
-import DotGrid from './components/DotGrid';
 
 const App = () => {
   const containerRef = useRef(null);
   const spiralRef = useRef(null);
   const orbsRef = useRef([]);
+  const hexagonRef = useRef(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [theme, setTheme] = useState('dark');
 
@@ -28,10 +28,15 @@ const App = () => {
         const { clientX, clientY } = e;
         const xPos = (clientX / window.innerWidth) - 0.5;
         const yPos = (clientY / window.innerHeight) - 0.5;
+        
         orbsRef.current.forEach((orb, i) => {
           if (!orb) return;
           gsap.to(orb, { x: xPos * 60 * (i + 1), y: yPos * 60 * (i + 1), duration: 2, ease: "power2.out" });
         });
+
+        if (hexagonRef.current) {
+          gsap.to(hexagonRef.current, { x: xPos * 50, y: yPos * 50, duration: 1.5, ease: "power1.out" });
+        }
       };
       window.addEventListener('mousemove', handleMouseMove);
 
@@ -55,28 +60,23 @@ const App = () => {
         <MouseTrail />
       </div>
       
-      {/* Background Layer 1: DotGrid - Now the primary structural background */}
-      <div className="absolute inset-0 z-0 opacity-40">
-        <DotGrid 
-            dotSize={2.5}
-            gap={28}
-            baseColor={theme === 'dark' ? 'rgba(220, 38, 38, 0.2)' : 'rgba(220, 38, 38, 0.25)'}
-            activeColor="#dc2626"
-            proximity={130}
-            shockRadius={220}
-            shockStrength={4}
-            returnDuration={1.8}
-        />
+      {/* Background Layer 1: Orbs - Restored Visibility */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div ref={addToOrbs} className={`glow-orb w-[400px] h-[400px] md:w-[900px] md:h-[900px] bg-red-600 top-[-100px] left-[-100px] ${theme === 'dark' ? 'opacity-[0.25]' : 'opacity-[0.1]'}`} />
+        <div ref={addToOrbs} className={`glow-orb w-[300px] h-[300px] md:w-[700px] md:h-[700px] bg-red-900 bottom-[-50px] right-[5%] ${theme === 'dark' ? 'opacity-[0.15]' : 'opacity-[0.05]'}`} />
       </div>
 
-      {/* Background Layer 2: Orbs */}
-      <div className="absolute inset-0 z-1 overflow-hidden pointer-events-none">
-        <div ref={addToOrbs} className={`glow-orb w-[400px] h-[400px] md:w-[900px] md:h-[900px] bg-red-600 top-[-100px] left-[-100px] ${theme === 'dark' ? 'opacity-[0.2]' : 'opacity-[0.1]'}`} />
-        <div ref={addToOrbs} className={`glow-orb w-[300px] h-[300px] md:w-[700px] md:h-[700px] bg-red-900 bottom-[-50px] right-[5%] ${theme === 'dark' ? 'opacity-[0.1]' : 'opacity-[0.05]'}`} />
+      {/* Background Layer 2: Hexagonal Mesh - Restored */}
+      <div ref={hexagonRef} className="absolute top-0 right-0 z-1 opacity-15 pointer-events-none translate-x-[15%] translate-y-[-15%]">
+        <svg width="400" height="400" className="md:w-[600px] md:h-[600px]" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+          {[...Array(12)].map((_, i) => (
+            <path key={i} d={`M${300 + i*25} 0 L600 ${300 - i*25} L600 ${300 + i*25} L${300 + i*25} 600 L0 ${300 + i*25} L0 ${300 - i*25} Z`} stroke="currentColor" strokeWidth="1.2" opacity={0.05 + i*0.03} />
+          ))}
+        </svg>
       </div>
 
       {/* Background Layer 3: Spiral */}
-      <div ref={spiralRef} className={`absolute right-[-100px] md:right-[-150px] top-[150px] md:top-[100px] z-2 pointer-events-none filter ${theme === 'dark' ? 'drop-shadow-[0_0_30px_rgba(220,38,38,0.4)]' : 'drop-shadow-[0_0_20px_rgba(220,38,38,0.1)]'}`}>
+      <div ref={spiralRef} className={`absolute right-[-100px] md:right-[-150px] top-[150px] md:top-[100px] z-2 pointer-events-none filter ${theme === 'dark' ? 'drop-shadow-[0_0_40px_rgba(220,38,38,0.5)]' : 'drop-shadow-[0_0_20px_rgba(220,38,38,0.1)]'}`}>
         <svg width="400" height="400" className="md:w-[800px] md:h-[800px]" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="redSpiral" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -98,7 +98,7 @@ const App = () => {
       <div className="relative z-10 w-full h-full flex flex-col pointer-events-none">
         
         {/* Navbar */}
-        <nav className="absolute top-0 left-0 w-full z-50 px-6 md:px-8 py-6 md:py-7 flex items-center justify-between pointer-events-auto">
+        <nav className="absolute top-0 left-0 w-full z-50 px-6 md:px-8 py-6 md:py-10 flex items-center justify-between pointer-events-auto">
           <div className="flex items-center">
             <img src="/logo.png" alt="Forged Logo" className="h-[60px] md:h-[80px] w-auto transition-all" style={{ filter: theme === 'dark' ? 'brightness(0) invert(1)' : 'brightness(1) invert(0)' }} />
           </div>
@@ -140,7 +140,7 @@ const App = () => {
           )}
         </AnimatePresence>
 
-        {/* Main Content Area: Refined Shuffle Animation */}
+        {/* Main Content Area */}
         <main className="flex-grow flex flex-col items-center justify-center text-center px-6 select-none z-10 pointer-events-none">
           <div className="flex flex-col gap-2 md:gap-3">
             <Shuffle 
