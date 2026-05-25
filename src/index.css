@@ -1,23 +1,71 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Orbitron:wght@900&family=Inter:ital,wght@1,900&family=Manrope:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Orbitron:wght@900&family=Outfit:wght@300;400;500;600;700;900&display=swap');
 
 @theme {
+  /* --- Syncrope Typography --- */
+  --font-sans: "Outfit", sans-serif;
   --font-serif: "Libre Baskerville", serif;
   --font-techno: "Orbitron", sans-serif;
-  --font-inter: "Inter", sans-serif;
+  
+  /* --- Syncrope Font Scale --- */
+  --text-xs: 16px;
+  --text-sm: 20px;
+  --text-md: 24px;
+  --text-lg: 30px;
+  --text-xl: 36px;
+  --text-2xl: 48px;
+  --text-3xl: 60px;
+  --text-4xl: 96px;
+
+  /* --- Syncrope Spacing Scale --- */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-7: 32px;
+  --spacing-8: 80px;
+
+  /* --- Syncrope Radius Tokens --- */
+  --radius-xs: 3.5px;
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 9999px;
+
+  /* --- Syncrope Motion --- */
+  --animate-instant: 150ms ease;
 }
 
 :root {
-  background-color: #000000;
-  color: white;
+  --color-surface-base: #000000;
+  --color-text-primary: #ffffff;
+  --color-accent-red: #dc2626;
+  --color-ripple-1: rgba(220, 38, 38, 0.15);
+  --color-ripple-2: rgba(153, 27, 27, 0.1);
+  --color-ripple-3: rgba(69, 10, 10, 0.05);
+
+  background-color: var(--color-surface-base);
+  color: var(--color-text-primary);
   transition: background-color 0.5s ease;
+}
+
+[data-theme='light'] {
+  --color-surface-base: #ffffff;
+  --color-text-primary: #111111;
+  --color-accent-red: #991b1b;
+  --color-ripple-1: rgba(254, 226, 226, 0.8);
+  --color-ripple-2: rgba(254, 242, 242, 0.6);
+  --color-ripple-3: rgba(255, 255, 255, 1);
 }
 
 body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
-  background-color: #000000;
+  background-color: var(--color-surface-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
   transition: background-color 0.5s ease, color 0.5s ease;
 }
 
@@ -26,28 +74,30 @@ body {
   color: transparent;
 }
 
-/* Glowing Background Blobs */
-.glow-orb {
+/* Highnote-style Ripple Background */
+.ripple-container {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
-  z-index: 0;
-  opacity: 0.15;
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
-  transition: opacity 0.5s ease;
+  z-index: 0;
 }
 
-@keyframes float {
-  0% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -50px) scale(1.1); }
-  66% { transform: translate(-20px, 20px) scale(0.9); }
-  100% { transform: translate(0, 0) scale(1); }
-}
-
-.animate-float {
-  animation: float 15s infinite ease-in-out;
+.ripple-arc {
+  position: absolute;
+  left: 50%;
+  bottom: -20%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  filter: blur(60px);
+  transition: all 0.8s ease;
 }
 
 ::selection {
   background-color: rgba(220, 38, 38, 0.3);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-accent-red);
+  outline-offset: 4px;
 }
