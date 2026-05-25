@@ -1,10 +1,9 @@
-import React, { useLayoutEffect, useRef, useState, useEffect, useMemo } from 'react';
+import React, { useLayoutEffect, useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import CustomCursor from './components/CustomCursor';
 import MouseTrail from './components/MouseTrail';
-import Hyperspeed from './components/Hyperspeed';
 import Shuffle from './components/Shuffle';
 import DotGrid from './components/DotGrid';
 
@@ -19,46 +18,9 @@ const App = () => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
-  const hyperspeedOptions = useMemo(() => ({
-    onSpeedUp: () => {},
-    onSlowDown: () => {},
-    distortion: 'turbulentDistortion',
-    length: 400,
-    roadWidth: 10,
-    islandWidth: 2,
-    lanesPerRoad: 3,
-    fov: 90,
-    fovSpeedUp: 150,
-    speedUp: 2,
-    carLightsFade: 0.4,
-    totalSideLightSticks: 20,
-    lightPairsPerRoadWay: 40,
-    shoulderLinesWidthPercentage: 0.05,
-    brokenLinesWidthPercentage: 0.1,
-    brokenLinesLengthPercentage: 0.5,
-    lightStickWidth: [0.12, 0.5],
-    lightStickHeight: [1.3, 1.7],
-    movingAwaySpeed: [60, 80],
-    movingCloserSpeed: [-120, -160],
-    carLightsLength: [400 * 0.03, 400 * 0.2],
-    carLightsRadius: [0.05, 0.14],
-    carWidthPercentage: [0.3, 0.5],
-    carShiftX: [-0.8, 0.8],
-    carFloorSeparation: [0, 5],
-    colors: {
-      roadColor: 0x080808,
-      islandColor: 0x0a0a0a,
-      background: 0x000000,
-      shoulderLines: 0x131318,
-      brokenLines: 0x131318,
-      leftCars: [0xff102a, 0xeb383e, 0xff102a],
-      rightCars: [0xdc2626, 0x991b1b, 0x7f1d1d],
-      sticks: 0xdc2626
-    }
-  }), []);
-
   useLayoutEffect(() => {
     let ctx = gsap.context(() => {
+      // Ambient animations
       gsap.to(spiralRef.current, { rotate: 360, duration: 60, repeat: -1, ease: "none" });
       gsap.to(spiralRef.current, { scale: 1.05, duration: 4, repeat: -1, yoyo: true, ease: "sine.inOut" });
 
@@ -87,38 +49,34 @@ const App = () => {
   const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark');
 
   return (
-    <div ref={containerRef} className="relative w-full h-screen overflow-hidden font-sans selection:bg-red-600/30 sm:cursor-none flex flex-col transition-colors duration-500">
+    <div ref={containerRef} className={`relative w-full h-screen overflow-hidden font-sans selection:bg-red-600/30 sm:cursor-none flex flex-col transition-colors duration-500 ${theme === 'dark' ? 'bg-black text-white' : 'bg-white text-black'}`}>
       <div className="hidden sm:block">
         <CustomCursor />
         <MouseTrail />
       </div>
       
-      {/* Background Layer 1: Hyperspeed */}
-      <div className="absolute inset-0 z-0 bg-black">
-        <Hyperspeed effectOptions={hyperspeedOptions} />
-      </div>
-
-      {/* Background Layer 2: DotGrid */}
-      <div className="absolute inset-0 z-1 opacity-40">
+      {/* Background Layer 1: DotGrid - Now the primary structural background */}
+      <div className="absolute inset-0 z-0 opacity-40">
         <DotGrid 
-            dotSize={2}
-            gap={30}
-            baseColor={theme === 'dark' ? 'rgba(220, 38, 38, 0.15)' : 'rgba(220, 38, 38, 0.2)'}
+            dotSize={2.5}
+            gap={28}
+            baseColor={theme === 'dark' ? 'rgba(220, 38, 38, 0.2)' : 'rgba(220, 38, 38, 0.25)'}
             activeColor="#dc2626"
-            proximity={120}
-            shockRadius={200}
-            returnDuration={1.5}
+            proximity={130}
+            shockRadius={220}
+            shockStrength={4}
+            returnDuration={1.8}
         />
       </div>
 
-      {/* Background Layer 3: Orbs */}
-      <div className="absolute inset-0 z-2 overflow-hidden pointer-events-none">
-        <div ref={addToOrbs} className={`glow-orb w-[400px] h-[400px] md:w-[900px] md:h-[900px] bg-red-600 top-[-100px] left-[-100px] ${theme === 'dark' ? 'opacity-[0.15]' : 'opacity-[0.08]'}`} />
-        <div ref={addToOrbs} className={`glow-orb w-[300px] h-[300px] md:w-[700px] md:h-[700px] bg-red-900 bottom-[-50px] right-[5%] ${theme === 'dark' ? 'opacity-[0.08]' : 'opacity-[0.04]'}`} />
+      {/* Background Layer 2: Orbs */}
+      <div className="absolute inset-0 z-1 overflow-hidden pointer-events-none">
+        <div ref={addToOrbs} className={`glow-orb w-[400px] h-[400px] md:w-[900px] md:h-[900px] bg-red-600 top-[-100px] left-[-100px] ${theme === 'dark' ? 'opacity-[0.2]' : 'opacity-[0.1]'}`} />
+        <div ref={addToOrbs} className={`glow-orb w-[300px] h-[300px] md:w-[700px] md:h-[700px] bg-red-900 bottom-[-50px] right-[5%] ${theme === 'dark' ? 'opacity-[0.1]' : 'opacity-[0.05]'}`} />
       </div>
 
-      {/* Background Layer 4: Spiral */}
-      <div ref={spiralRef} className={`absolute right-[-100px] md:right-[-150px] top-[150px] md:top-[100px] z-3 pointer-events-none filter ${theme === 'dark' ? 'drop-shadow-[0_0_30px_rgba(220,38,38,0.3)]' : 'drop-shadow-[0_0_20px_rgba(220,38,38,0.1)]'}`}>
+      {/* Background Layer 3: Spiral */}
+      <div ref={spiralRef} className={`absolute right-[-100px] md:right-[-150px] top-[150px] md:top-[100px] z-2 pointer-events-none filter ${theme === 'dark' ? 'drop-shadow-[0_0_30px_rgba(220,38,38,0.4)]' : 'drop-shadow-[0_0_20px_rgba(220,38,38,0.1)]'}`}>
         <svg width="400" height="400" className="md:w-[800px] md:h-[800px]" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="redSpiral" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -182,7 +140,7 @@ const App = () => {
           )}
         </AnimatePresence>
 
-        {/* Main Content Area: Now using Shuffle Animation */}
+        {/* Main Content Area: Refined Shuffle Animation */}
         <main className="flex-grow flex flex-col items-center justify-center text-center px-6 select-none z-10 pointer-events-none">
           <div className="flex flex-col gap-2 md:gap-3">
             <Shuffle 
@@ -190,7 +148,9 @@ const App = () => {
                 tag="h1"
                 className="font-serif italic text-lg sm:text-xl md:text-2xl tracking-tight"
                 shuffleDirection="up"
-                duration={0.5}
+                duration={0.4}
+                shuffleTimes={1}
+                scrambleCharset="!@#$%^&*()_+-=[]{}|;:,.<>?"
                 colorTo={theme === 'dark' ? '#ffffff' : '#111111'}
             />
             
@@ -199,19 +159,22 @@ const App = () => {
                 tag="h2"
                 className="font-techno text-xl sm:text-2xl md:text-3xl font-black tracking-[-0.05em] leading-[1] uppercase"
                 shuffleDirection="down"
-                duration={0.6}
-                stagger={0.05}
+                duration={0.5}
+                stagger={0.04}
+                shuffleTimes={2}
+                scrambleCharset="0123456789ABCDEF"
                 colorTo={theme === 'dark' ? '#ffffff' : '#111111'}
             />
 
             <Shuffle 
                 text="ACHIEVE THE"
                 tag="h3"
-                className="font-serif text-xl sm:text-2xl md:text-3xl font-medium italic tracking-tight leading-[1] text-outline"
-                style={{ WebkitTextStroke: theme === 'dark' ? '1.5px white' : '1.5px black' }}
+                className="font-serif text-xl sm:text-2xl md:text-3xl font-medium italic tracking-tight leading-[1]"
+                style={{ WebkitTextStroke: theme === 'dark' ? '1.5px white' : '1.5px black', color: 'transparent' }}
                 shuffleDirection="right"
-                duration={0.7}
-                stagger={0.06}
+                duration={0.5}
+                stagger={0.05}
+                scrambleCharset="XY-ZH_01"
             />
             
             <Shuffle 
@@ -219,9 +182,10 @@ const App = () => {
                 tag="h4"
                 className="font-inter text-2xl sm:text-3xl md:text-4xl font-black italic tracking-[-0.03em] leading-[1] text-red-600"
                 shuffleDirection="left"
-                duration={0.8}
-                stagger={0.08}
-                shuffleTimes={2}
+                duration={0.6}
+                stagger={0.06}
+                shuffleTimes={3}
+                scrambleCharset="FORGED_"
             />
           </div>
         </main>
